@@ -30,8 +30,32 @@ const workCollection = defineCollection({
   }),
 });
 
+const homeCollection = defineCollection({
+  loader: glob({ pattern: "index.md", base: "./src/content/home/" }),
+  schema: z.object({
+    about: z.array(z.string()),
+    educationIntro: z.string(),
+    education: z.array(
+      z.object({
+        date: z.string(),
+        degree: z.string(),
+        description: z.string(),
+      })
+    ),
+    speakingIntro: z.string(),
+    talks: z.array(
+      z.object({
+        title: z.string(),
+        venues: z.array(z.string()),
+        description: z.string(),
+      })
+    ),
+  }),
+});
+
 // Export a single `collections` object to register your collection(s)
 export const collections = {
   posts: postsCollection,
   work: workCollection,
+  home: homeCollection,
 };

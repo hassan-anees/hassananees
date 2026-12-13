@@ -26,6 +26,72 @@ media:
     input: public/documents
     output: ../../../public/documents
 content:
+  - name: home
+    label: Home page
+    type: file
+    path: src/content/home/index.md
+    actions:
+      - name: preview
+        label: Preview site
+        scope: entry
+        workflow: deploy-cloudflare.yml
+        ref: current
+        confirm:
+          title: Build preview?
+          message: Takes 1-2 minutes, drafts included. View it at https://preview.hassananees.pages.dev (private, requires login).
+          button: Build preview
+      - name: publish
+        label: Publish site
+        scope: entry
+        workflow: deploy-cloudflare.yml
+        ref: current
+        confirm:
+          title: Publish to production?
+          message: Builds the site and deploys it live. Draft posts stay hidden.
+          button: Publish
+    fields:
+      - name: about
+        label: About me paragraphs
+        type: text
+        list: true
+      - name: educationIntro
+        label: Education intro
+        type: text
+      - name: education
+        label: Education timeline
+        type: object
+        list: true
+        fields:
+          - name: date
+            label: Date
+            type: string
+          - name: degree
+            label: Degree
+            type: string
+          - name: description
+            label: Description
+            type: rich-text
+            options:
+              format: html
+      - name: speakingIntro
+        label: Speaking intro
+        type: text
+      - name: talks
+        label: Talks
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+          - name: venues
+            label: Venues and years
+            type: string
+            list: true
+          - name: description
+            label: Description
+            type: text
+
   - name: work
     label: Work
     type: collection

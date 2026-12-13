@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import { getEntry } from "astro:content";
 import CallToAction from "../components/CallToAction.astro";
 import ugra from "../assets/speaking/ugra.jpg";
 import ugrawide from "../assets/speaking/ugrawide.jpeg";
@@ -7,17 +8,15 @@ import vba from "../assets/speaking/vba.jpeg";
 import owaspClose from "../assets/speaking/owasp-close.jpeg";
 import owaspWide from "../assets/speaking/owasp-wide.jpeg";
 import eqbank from "../assets/speaking/eq.jpg";
+
+const { speakingIntro, talks } = (await getEntry("home", "index"))!.data;
 ---
 
 <script src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.x.x/dist/alpine.min.js" defer></script>
 <!-- Speaking section -->
 <div id="speaking" class="max-w-screen-md p-6 md:mx-auto">
   <h2 class="text-2xl font-bold">Speaking</h2>
-  <p class="mt-2 prose max-w-none">
-    I've had the privilege to speak professionally at annual conferences to cozy meetups. My
-    seminars touch on security awareness, phishing, and social engineering. I speak on areas of
-    interest that rotate between security, technology, and psychology.
-  </p>
+  <p class="mt-2 prose max-w-none">{speakingIntro}</p>
 
   <div x-data="{ imgModal : false, imgModalSrc : { src: '', alt: '' }, imgModalDesc : '' }">
     <template
@@ -145,50 +144,17 @@ import eqbank from "../assets/speaking/eq.jpg";
   <!-- Speaking descriptions -->
  
   <div class="text-gray-600">
-    <div class="my-4 border-b-2 border-gray-100">
-      <h2 class="text-lg font-semibold">The Psychology of Phishing 1.1 🐠</h2>
-      <h3 class="font-semibold text-gray-400">Aviation ISAC 2026</h3>
-      <p class="mt-2 mb-4 prose max-w-none">
-      An updated talk on the Psychology of Phishing. Additional resources and insights on mitigation methods.</p>
-    </div>
-       
-     <div class="text-gray-600">
-    <div class="my-4 border-b-2 border-gray-100">
-      <h2 class="text-lg font-semibold">A Glipse into Data Security with Sensitivity Labels 🏷️</h2>
-      <h3 class="font-semibold text-gray-400">University of Waterloo 2025</h3>
-      <p class="mt-2 mb-4 prose max-w-none">
-      A seminar on data classification, case studies, and implementation methods. 
-      </p>
-    </div>
-
-  <div class="text-gray-600">
-    <div class="my-4 border-b-2 border-gray-100">
-      <h2 class="text-lg font-semibold">The Psychology of Phishing 🎣</h2>
-      <h3 class="font-semibold text-gray-400">OWASP Toronto x Okta 2024</h3>
-      <p class="mt-2 mb-4 prose max-w-none">
-        I discuss how you can spot phishing attacks using psychological principles and emerging
-        research to combat phishing.
-      </p>
-    </div>
-
-    <div class="my-4 border-b-2 border-gray-100">
-      <h2 class="text-lg font-semibold">Preventing Insider Risk 🤫</h2>
-      <h3 class="font-semibold text-gray-400">University of Guelph x EQ Bank 2023</h3>
-      <p class="mt-2 mb-4 prose max-w-none">
-        I talk about current security practices, tools, and mitigation strategies to reduce insider
-        risk within organizations.
-      </p>
-    </div>
-
-    <div class="my-4">
-      <h2 class="text-lg font-semibold">Security Awareness 101 🛡️</h2>
-      <h3 class="font-semibold text-gray-400">The Village by the Arboretum 2024</h3>
-      <h3 class="font-semibold text-gray-400">Annual UGRA Meetup 2023</h3>
-      <h3 class="font-semibold text-gray-400">Guelph Public Library 2022</h3>
-      <p class="my-2 prose max-w-none">
-        General security awareness such as data privacy, password security, MFA, and phishing.
-      </p>
-    </div>
+    {
+      talks.map(({ title, venues, description }) => (
+        <div class="my-4 border-b-2 border-gray-100 last:border-b-0">
+          <h2 class="text-lg font-semibold">{title}</h2>
+          {venues.map((venue) => (
+            <h3 class="font-semibold text-gray-400">{venue}</h3>
+          ))}
+          <p class="mt-2 mb-4 prose max-w-none">{description}</p>
+        </div>
+      ))
+    }
   </div>
   <!-- Call to action -->
   <CallToAction />
