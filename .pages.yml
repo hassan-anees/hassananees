@@ -33,7 +33,6 @@ content:
     actions:
       - name: preview
         label: Preview site
-        scope: entry
         workflow: deploy-cloudflare.yml
         ref: current
         confirm:
@@ -42,7 +41,6 @@ content:
           button: Build preview
       - name: publish
         label: Publish site
-        scope: entry
         workflow: deploy-cloudflare.yml
         ref: current
         confirm:
