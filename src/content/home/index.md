@@ -1,8 +1,6 @@
 ---
-about:
-  - I began as a researcher, working on aspects of human cognition like emotion, memory, and creativity.
-  - Later I shifted my attention to software engineering, building solutions for startup, medical, and financial industries.
-  - Now I'm in the cybersecurity field where I continue to leverage SWE practices and principles in psychology.
+about: >-
+  I began as a researcher, working on aspects of human cognition like emotion, memory, and creativity. Later I shifted my attention to software engineering, building solutions for startup, medical, and financial industries. Now I'm in the cybersecurity field where I continue to leverage SWE practices and principles in psychology.
 educationIntro: I studied at the University of Guelph. Learned tons and networked with amazing peers and mentors. Below are some notable highlights.
 education:
   - date: December 2020

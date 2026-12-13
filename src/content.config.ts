@@ -33,7 +33,7 @@ const workCollection = defineCollection({
 const homeCollection = defineCollection({
   loader: glob({ pattern: "index.md", base: "./src/content/home/" }),
   schema: z.object({
-    about: z.array(z.string()),
+    about: z.string(),
     educationIntro: z.string(),
     education: z.array(
       z.object({

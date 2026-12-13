@@ -49,9 +49,8 @@ content:
           button: Publish
     fields:
       - name: about
-        label: About me paragraphs
+        label: About me
         type: text
-        list: true
       - name: educationIntro
         label: Education intro
         type: text
