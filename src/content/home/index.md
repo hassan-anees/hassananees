@@ -36,7 +36,7 @@ speakingIntro: >-
   engineering. I speak on areas of interest that rotate between security,
   technology, and psychology.
 talks:
-  - title: Detection Engineering 🔍
+  - title: Detection Engineering - From Queries to Automated Defense 🔍
     venues:
       - University of Guelph 2026
     description: >-
