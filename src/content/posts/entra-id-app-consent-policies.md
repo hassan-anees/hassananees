@@ -94,3 +94,26 @@ POST https://graph.microsoft.com/v1.0/policies/permissionGrantPolicies/ss-platfo
 ### Creating a custom role and attaching the app consent policy
 
 This section will focus on creating a custom role that allows an end user to grant admin consent for a certain set of graph permissions. This will be done first by creating a custom role and attaching the newly created app consent policy **test-app-consent**.
+
+- Decide the name and description for your new role
+- Within the **rolePermissions** add the resource action "microsoft.directory/servicePrincipals/managePermissionGrantsForAll.&lt;id&gt;"
+  - **Note** that the id here is the app consent policy id we created earlier. In this case it will be **test-app-consent**
+- Hit **submit** and you will recieve a 201
+  - If you recieve an error, it is likely that you are not elevated to **Privileged Role Administrator**
+
+```
+POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleDefinitions
+
+{
+  "displayName": "Test-App-Consent-Administrator",
+  "description": "Grants admin consent subject to app consent policy",
+  "isEnabled": true,
+  "rolePermissions": [
+    {
+      "allowedResourceActions": [
+        "microsoft.directory/servicePrincipals/managePermissionGrantsForAll.test-app-consent" // here is were we place the app consent policy id, at the tailend
+      ]
+    }
+  ]
+}
+```
