@@ -18,11 +18,11 @@ These policies a set of conditions that allow 1. a certain set of users 2. grant
 
 ---
 
-Creating the app consent policy
+### Checking existing app consent policies
 
 1. Head over to [entra.microsoft.com](http://entra.microsoft.com) and elevate to Privileged Role Administrator
 2. Head over to [Microsoft Graph Explorer](https://developer.microsoft.com/en-us/graph/graph-explorer) and sign in via the top right
-3. Check the existing policies 
+3. Check the existing policies
 
 ```
 GET https://graph.microsoft.com/v1.0/policies/permissionGrantPolicies?$select=id,displayName,description
@@ -32,6 +32,23 @@ GET https://graph.microsoft.com/v1.0/policies/permissionGrantPolicies?$select=id
 
 **Example below**
 
-![existing-app-consent.png](../../assets/existing-app-consent.png)
+![Showing existing app consent policies. Microsoft ones start with microsoft and cannot be deleted.](../../assets/existing-app-consent.png)
 
-![image.png](../../assets/image.png)
+### Creating a new app consent policy
+
+- Select **POST** for your HTTP method
+- Place the following URL and request Body
+
+```
+POST https://graph.microsoft.com/v1.0/policies/permissionGrantPolicies
+
+{
+  "id": "test-app-consent",
+  "displayName": "Test App Consent Policy",
+  "description": "This is an empty app consent policy for testing"
+}
+```
+
+You will receive the following result
+
+![creating-app-consent.png](../../assets/creating-app-consent.png)
