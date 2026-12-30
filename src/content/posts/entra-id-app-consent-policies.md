@@ -105,7 +105,7 @@ This section will focus on creating a custom role that allows an end user to gra
 POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleDefinitions
 
 {
-  "displayName": "Test-App-Consent-Administrator",
+  "displayName": "Test App Consent Administrator",
   "description": "Grants admin consent subject to app consent policy",
   "isEnabled": true,
   "rolePermissions": [
@@ -117,3 +117,9 @@ POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleDefinitions
   ]
 }
 ```
+
+With that done, we have now a custom role with that allows end users to grant consent.
+
+### Closing the loop with PIM
+
+While we have now created the custom role, we need to assign it either to an individual or a group. My preference tends to be using a **role assignable group** and making the new role eligible!
