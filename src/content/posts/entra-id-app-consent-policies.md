@@ -16,6 +16,15 @@ Yet, we still want to enable end users to focus on their work without too much f
 
 These policies a set of conditions that allow 1. a certain set of users 2. grant specific set of permissions 3. to certain applications.
 
+**Prerequisites:**
+
+You will need several components to make a app consent policy
+
+- Require the application id for the permission Group.Read.All
+  - **Note:** You can find a list of permissions and their id's here [Microsoft Graph permissions reference - Microsoft Graph | Microsoft Learn](https://learn.microsoft.com/en-us/graph/permissions-reference#groupreadall)
+- Entra tenant ID
+- The admin role **Privileged Role Administrator** assigned to you
+
 ---
 
 ### Checking existing app consent policies
@@ -52,3 +61,36 @@ POST https://graph.microsoft.com/v1.0/policies/permissionGrantPolicies
 You will receive the following result
 
 ![creating-app-consent.png](../../assets/creating-app-consent.png)
+
+You can verify the that the app consent policy exists as well by running:
+
+```
+GET https://graph.microsoft.com/v1.0/policies/permissionGrantPolicies/test-app-consent
+```
+
+### Adding the permissions to the app consent policy
+
+This section will should how we can add an include condition within our app consent policy.
+
+- Run a POST request with the following
+
+```
+POST https://graph.microsoft.com/v1.0/policies/permissionGrantPolicies/ss-platform-app-consent/includes
+
+{
+  "permissionType": "application",
+  "resourceApplication": "00000003-0000-0000-c000-000000000000", //public appId - Graph API
+  "permissions": [
+    "5b567255-7703-4780-807c-7be8301ae99b", //public id - Group.Read.All permission
+  ],
+  "clientApplicationIds": ["all"],
+  "clientApplicationTenantIds": ["tenant-id"], //you can find this 
+  "clientApplicationsFromVerifiedPublisherOnly": false
+}
+```
+
+- Hi submit and you should see a 201
+
+### Creating a custom role and attaching the app consent policy
+
+This section will focus on creating a custom role that allows an end user to grant admin consent for a certain set of graph permissions. This will be done first by creating a custom role and attaching the newly created app consent policy **test-app-consent**.
